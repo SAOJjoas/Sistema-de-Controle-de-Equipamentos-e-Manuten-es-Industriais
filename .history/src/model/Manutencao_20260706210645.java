@@ -1,0 +1,77 @@
+package model;
+
+public class Manutencao {
+    private int codigo;
+    private Equipamento equip;
+    private Tecnico tec;
+    private String dataA;
+    private String dataE;
+    private String tipoManutecao;
+    private String descricao;
+    private String situacao;
+
+    public int getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(int codigo) {
+        this.codigo = codigo;
+    }
+
+    public Equipamento getEquip() {
+        return equip;
+    }
+
+    public void setEquip(Equipamento equip) {
+        this.equip = equip;
+    }
+
+    public Tecnico getTec() {
+        return tec;
+    }
+
+    public void setTec(Tecnico tec) {
+        this.tec = tec;
+    }
+
+    public String getDataA() {
+        return dataA;
+    }
+
+    public void setDataA(String dataA) {
+        this.dataA = dataA;
+    }
+
+    public String getDataE() {
+        return dataE;
+    }
+
+    public void setDataE(String dataE) {
+        this.dataE = dataE;
+    }
+
+    public String getTipoManutecao() {
+        return tipoManutecao;
+    }
+
+    public void setTipoManutecao(String tipoManutecao) {
+        this.tipoManutecao = tipoManutecao;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public String getSituacao() {
+        return situacao;
+    }
+
+    public void setSituacao(String situacao) {
+        this.situacao = situacao;
+    }
+
+}

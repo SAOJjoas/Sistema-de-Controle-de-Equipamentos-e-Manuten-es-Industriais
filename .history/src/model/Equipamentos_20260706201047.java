@@ -1,0 +1,33 @@
+package model;
+
+public abstract class Equipamentos {
+    private int codigo;
+    private String nome;
+    private String categoria;
+    private String fabricante;
+    private String modelo;
+    private String setor;
+    private String dataInstalacao;
+    private String status;
+
+    public Equipamentos(int codigo, String nome, String categoria, String fabricante, String modelo, String setor,
+            String dataInstalacao, String status) {
+        this.codigo = codigo;
+        this.nome = nome;
+        this.categoria = categoria;
+        this.fabricante = fabricante;
+        this.modelo = modelo;
+        this.setor = setor;
+        this.dataInstalacao = dataInstalacao;
+        this.status = status;
+    }
+
+    public void consultar(int codigo){
+        if (codigo == this.codigo) {
+            System.out.println("====");
+        }
+    }
+    
+    public abstract void alterarInfo();
+
+}

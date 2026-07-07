@@ -1,0 +1,31 @@
+package model;
+
+public class Desktop extends Equipamentos implements Industria {
+
+    private String processador;
+    private String sdd;
+    private String cooler;
+    private int memoriaRAM;
+
+    public Desktop(int codigo, String nome, String categoria, String fabricante, String modelo, String setor,
+            String dataInstalacao, String status, String processador, String sdd, ) {
+        super(codigo, nome, categoria, fabricante, modelo, setor, dataInstalacao, status);
+        
+    }
+
+    @Override
+    public void consultar() {
+        
+    }
+
+    @Override
+    public void listar() {
+        
+    }
+
+    @Override
+    public void alterarInfo() {
+        
+    }
+
+}
