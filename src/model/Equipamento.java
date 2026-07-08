@@ -11,10 +11,9 @@ public class Equipamento {
     private String setor;
     private String data;
     private String status;
-    private ArrayList<Equipamento> list = new ArrayList<>();
 
     public Equipamento(int codigo, String nome, String categoria, String fabricante, String modelo, String setor,
-            String data, String status, ArrayList<Equipamento> list) {
+            String data, String status) {
         this.codigo = codigo;
         this.nome = nome;
         this.categoria = categoria;
@@ -23,21 +22,18 @@ public class Equipamento {
         this.setor = setor;
         this.data = data;
         this.status = status;
-        this.list = list;
     }
 
-    public void consultar(int codigo) {
-        if (codigo == this.codigo) {
-            System.out.println("\nCódigo: " + codigo);
-            System.out.println("\nNome: " + nome);
-            System.out.println("\nCategoria: " + categoria);
-            System.out.println("\nFabricante: " + fabricante);
-            System.out.println("\nModelo: " + modelo);
-            System.out.println("\nSetor: " + setor);
-            System.out.println("\nData: " + data);
-            System.out.println("\nStatus: " + status);
-            System.out.println("\n==================");
-        }
+    public void consultar() {
+        System.out.println("\nCódigo: " + codigo);
+        System.out.println("\nNome: " + nome);
+        System.out.println("\nCategoria: " + categoria);
+        System.out.println("\nFabricante: " + fabricante);
+        System.out.println("\nModelo: " + modelo);
+        System.out.println("\nSetor: " + setor);
+        System.out.println("\nData: " + data);
+        System.out.println("\nStatus: " + status);
+        System.out.println("\n==================");
     }
 
     public void alterarInfo(int codigo, String nome, String categoria, String fabricante, String modelo, String setor,
@@ -50,21 +46,6 @@ public class Equipamento {
         this.setor = setor;
         this.data = data;
         this.status = status;
-    }
-
-    public void excluir(){
-        if(list != null){
-            list.remove(this);
-            System.out.println("Equipamento Excluido");
-        }
-    }
-
-    public void listar(){
-        for(Equipamento e : list){
-            int i = 0;
-            e.consultar(i);
-            i++;
-        }
     }
 
     public int getCodigo() {

@@ -11,10 +11,9 @@ public class Manutencao {
     private String tipoManutecao;
     private String descricao;
     private String situacao;
-    private ArrayList<Manutencao> list = new ArrayList<>();
 
     public Manutencao(int codigo, Equipamento equip, Tecnico tec, String dataA, String dataE, String tipoManutecao,
-            String descricao, String situacao, ArrayList<Manutencao> list) {
+            String descricao, String situacao) {
         this.codigo = codigo;
         this.equip = equip;
         this.tec = tec;
@@ -23,7 +22,6 @@ public class Manutencao {
         this.tipoManutecao = tipoManutecao;
         this.descricao = descricao;
         this.situacao = situacao;
-        this.list = list;
     }
 
     public void consultar(int codigo) {
@@ -42,18 +40,6 @@ public class Manutencao {
 
     public void alterarSituacao(String situacao){
         this.situacao = situacao;
-    }
-
-    public void finalizar(){
-            //ADICIONAR DEPOIS!!!
-    }
-
-    public void listar(){
-        for(Manutencao m : list){
-            int i = 0;
-            m.consultar(i);
-            i ++;
-        }
     }
 
     public int getCodigo() {
