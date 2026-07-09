@@ -1,15 +1,20 @@
 package model;
 
-import java.util.ArrayList;
+import exception.nullException;
 
 public class Tecnico {
     private int codigo;
     private String nome;
-    private int matricula;
+    private static int matricula;
     private String setor;
     private String telefone;
 
-    public Tecnico(int codigo, String nome, int matricula, String setor, String telefone) {
+    public Tecnico(int codigo, String nome, int matricula, String setor, String telefone) throws nullException{
+
+        if(nome.isEmpty() || setor.isEmpty()){
+            throw new nullException("NOME E SETOR NÃO PODE ESTAR NULAS");
+        }
+
         this.codigo = codigo;
         this.nome = nome;
         this.matricula = matricula;

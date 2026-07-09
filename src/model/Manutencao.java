@@ -1,34 +1,39 @@
 package model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
+
+import exception.manutencaoAbertaException;
 
 public class Manutencao {
     private int codigo;
     private Equipamento equip;
     private Tecnico tec;
-    private String dataA;
-    private String dataE;
+    private LocalDate dataA;
+    private LocalDate dataE;
     private String tipoManutecao;
     private String descricao;
     private String situacao;
 
-    public Manutencao(int codigo, Equipamento equip, Tecnico tec, String dataA, String dataE, String tipoManutecao,
-            String descricao, String situacao) {
+    public Manutencao(int codigo, Equipamento equip, Tecnico tec, String tipoManutecao,
+            String descricao) {
+
         this.codigo = codigo;
         this.equip = equip;
         this.tec = tec;
-        this.dataA = dataA;
-        this.dataE = dataE;
+        this.dataA = null;
+        this.dataE = null;
         this.tipoManutecao = tipoManutecao;
         this.descricao = descricao;
-        this.situacao = situacao;
+        this.situacao = "Aberto";
+        this.equip.setStatus("Inativo");
     }
 
-    public void consultar(int codigo) {
+    public void consultar() {
         if (codigo == this.codigo) {
             System.out.println("\nCódigo: " + codigo);
-            System.out.println("\nEquipamento: " + equip.getCodigo());
-            System.out.println("\nTécnico: " + tec.getCodigo());
+            System.out.println("\nEquipamento: " + equip.getCodigo() + " " + equip.getNome());
+            System.out.println("\nTécnico: " + tec.getCodigo() + " " + tec.getNome());
             System.out.println("\nData de Abertura: " + dataA);
             System.out.println("\nData de Encerramento: " + dataE);
             System.out.println("\nTipo de Manutenção: " + tipoManutecao);
@@ -38,8 +43,16 @@ public class Manutencao {
         }
     }
 
-    public void alterarSituacao(String situacao){
-        this.situacao = situacao;
+    public void alterarSituacao(){
+        situacao = "Em andamento";
+        equip.setStatus("Em Manutenção");
+        dataA = LocalDate.now();
+    }
+
+    public void finalizar(){
+        situacao = "Finalizada";
+        equip.setStatus("Operando");
+        dataE = LocalDate.now();
     }
 
     public int getCodigo() {
@@ -65,23 +78,7 @@ public class Manutencao {
     public void setTec(Tecnico tec) {
         this.tec = tec;
     }
-
-    public String getDataA() {
-        return dataA;
-    }
-
-    public void setDataA(String dataA) {
-        this.dataA = dataA;
-    }
-
-    public String getDataE() {
-        return dataE;
-    }
-
-    public void setDataE(String dataE) {
-        this.dataE = dataE;
-    }
-
+    
     public String getTipoManutecao() {
         return tipoManutecao;
     }
@@ -104,6 +101,22 @@ public class Manutencao {
 
     public void setSituacao(String situacao) {
         this.situacao = situacao;
+    }
+
+    public LocalDate getDataA() {
+        return dataA;
+    }
+
+    public void setDataA(LocalDate dataA) {
+        this.dataA = dataA;
+    }
+
+    public LocalDate getDataE() {
+        return dataE;
+    }
+
+    public void setDataE(LocalDate dataE) {
+        this.dataE = dataE;
     }
 
 }

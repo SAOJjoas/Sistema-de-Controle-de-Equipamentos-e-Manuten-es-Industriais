@@ -1,9 +1,10 @@
 package model;
 
-import java.util.ArrayList;
+import exception.nullException;
+import exception.statusException;
 
 public class Equipamento {
-    private int codigo;
+    private static int codigo;
     private String nome;
     private String categoria;
     private String fabricante;
@@ -13,10 +14,31 @@ public class Equipamento {
     private String status;
 
     public Equipamento(int codigo, String nome, String categoria, String fabricante, String modelo, String setor,
-            String data, String status) {
+            String data, String status) throws statusException, nullException{
+
+        if(nome.isEmpty() || categoria.isEmpty() || fabricante.isEmpty() || modelo.isEmpty() || setor.isEmpty() || data.isEmpty() || status.isEmpty()){
+            throw new nullException("NENHUMA INFORMAÇÃO PODE SER NULA");
+        }
+
+        if(!status.equals("Operando") && !status.equals("Em Manutenção") && !status.equals("Inativo")){
+            System.out.println(status);
+            throw new statusException("O STATUS DEVE SER Operando || Inativo");
+        } 
+
         this.codigo = codigo;
         this.nome = nome;
         this.categoria = categoria;
+        this.fabricante = fabricante;
+        this.modelo = modelo;
+        this.setor = setor;
+        this.data = data;
+        this.status = status;
+    }
+
+    public Equipamento(int codigo, String nome, String fabricante, String modelo, String setor, String data, String status){
+        this.codigo = codigo;
+        this.nome = nome;
+        this.categoria = "Categoria Padrão";
         this.fabricante = fabricante;
         this.modelo = modelo;
         this.setor = setor;
