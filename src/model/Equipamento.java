@@ -4,7 +4,7 @@ import exception.nullException;
 import exception.statusException;
 
 public class Equipamento {
-    private static int codigo;
+    private int codigo;
     private String nome;
     private String categoria;
     private String fabricante;

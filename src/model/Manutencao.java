@@ -25,7 +25,7 @@ public class Manutencao {
         this.dataE = null;
         this.tipoManutecao = tipoManutecao;
         this.descricao = descricao;
-        this.situacao = "Aberto";
+        this.situacao = "Aberta";
         this.equip.setStatus("Inativo");
     }
 

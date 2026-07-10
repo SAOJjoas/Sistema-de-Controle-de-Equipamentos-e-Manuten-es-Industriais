@@ -5,7 +5,7 @@ import exception.nullException;
 public class Tecnico {
     private int codigo;
     private String nome;
-    private static int matricula;
+    private int matricula;
     private String setor;
     private String telefone;
 

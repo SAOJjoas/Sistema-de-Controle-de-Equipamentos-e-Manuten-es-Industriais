@@ -21,7 +21,7 @@ public class Principal {
         ArrayList<Equipamento> equips = new ArrayList<>();
         ArrayList<Tecnico> tecs = new ArrayList<>();
         ArrayList<Manutencao> manus = new ArrayList<>();
-        int codE = 1, codT = 1, codM = 1;
+        int codE = 1, codT = 1, codM = 1, quantA = 0, quantF = 0;
         boolean rodando = true;
         while (rodando) {
             System.out.print("==== Menu ====\n");
@@ -50,7 +50,7 @@ public class Principal {
                                 String setor = sc.next();
                                 System.out.print("ID: " + codE + "\nDigite a data de instalação do equipamento:\n-> ");
                                 String data = sc.next();
-                                System.out.print("ID: " + codE + "\nDigite o status do Equipamento:\n-> ");
+                                System.out.print("ID: " + codE + "\nDigite o status do Equipamento [Operando || Inativo]:\n-> ");
                                 String status = sc.next();
     
                                 equips.add(new Equipamento(codE, nome, categoria, fabricante, modelo, setor, data, status));
@@ -124,6 +124,9 @@ public class Principal {
                             break;
                         case 0:
                             break;
+                        default:
+                            System.out.println("DIGITO INCORRETO");
+                            break;
                     }
                     break;
                 case 2:
@@ -150,7 +153,9 @@ public class Principal {
                                 codT++;
                             } catch(naoUnicoException e){
                                 System.out.println("ERRO: " + e.getMessage());
-                            } 
+                            } catch(InputMismatchException e){
+                                System.err.println("ERRO: " + e.getMessage());
+                            }
                             break;
                         case 2:
                             System.out.printf("==== Consultar ====\n");
@@ -211,6 +216,9 @@ public class Principal {
                             break;
                         case 0:
                             break;
+                        default:
+                            System.out.println("DIGITO INCORRETO");
+                            break;
                     }
                     break;
                 case 3:
@@ -226,19 +234,20 @@ public class Principal {
                                 int codEquipa = sc.nextInt();
                                 System.out.print("Digite o código do Técnico:\n-> ");
                                 int codTec = sc.nextInt();
-                                System.out.print("Digite o tipo de Manutenção:\n-> ");
+                                System.out.print("Digite o tipo de Manutenção [Preventiva || Corretiva]:\n-> ");
                                 String tipo = sc.next();
                                 System.out.print("Digite a descrição da Manutenção:\n-> ");
                                 String descricao = sc.next();
 
                                 verificarCodigo(codE, codEquipa);
                                 verificarCodigo(codT, codTec);
-                                verificarManutencao(manus);
+                                verificarManutencao(manus, codEquipa);
                                 verificarEquipamento(codEquipa, codE);
                                 verificarTecnico(codTec, codT);
     
                                 manus.add(new Manutencao(codM, equips.get(codEquipa - 1), tecs.get(codTec - 1), tipo, descricao));
                                 codM++;
+                                quantA ++;
                             } catch(InputMismatchException e){
                                 System.out.println("ERRO: " + e.getMessage());
                             } catch(equipamentoInexistenteException e){
@@ -284,6 +293,8 @@ public class Principal {
                                 verificarFinalizado(codigo1, manus);
     
                                 manus.get(codigo1 - 1).finalizar();
+                                quantF++;
+                                quantA --;
                             } catch(InputMismatchException e){
                                 System.out.println("ERRO: " + e.getMessage());
                             } catch(finalizadoException e){
@@ -298,25 +309,72 @@ public class Principal {
                             break;
                         case 0:
                             break;
+                        default:
+                            System.out.println("DIGITO INCORRETO");
+                            break;
                     }
                     break;
                 case 4:
+                    int quantPE[] = new int[equips.size()];
+                    int contEmManutencao = 0, contAtivo = 0, contInativo = 0;
+                    for(Equipamento e : equips){
+                        if(e.getStatus().equals("Em Manutenção")){
+                            contEmManutencao ++;
+                        }
+                        if(e.getStatus().equals("Operando")){
+                            contAtivo ++;
+                        }
+                        if(e.getStatus().equals("Inativo")){
+                            contInativo ++;
+                        }
+                    }
+
+                    for(Manutencao m : manus){
+                        for(int i = 0; i < equips.size(); i++){
+                            if(i == m.getCodigo() - 1){
+                                quantPE[i] += 1;
+                            }
+                        }
+                    }
+                    
                     System.out.print("==== Relatórios ====\n");
+                    System.out.println("Total de Equipamentos cadastrados: " + equips.size());
+                    System.out.println("Total de Técnicos cadastrados: " + tecs.size());
+                    System.out.println("Total de Equipamentos em Manutenção: " + contEmManutencao);
+                    System.out.println("Total de Equipamentos Ativos: " + contAtivo);
+                    System.out.println("Total de Equipamentos Inativos: " + contInativo);
+                    System.out.println("Total de Manutenções Abertas: " + quantA);
+                    System.out.println("Total de Manutenções Finalizadas: " + quantF);
+                    System.out.println("==== Total de Manutenções por Equipamento ====");
+                    for (int i = 0; i < equips.size(); i++){
+                        Equipamento e = equips.get(i);
+                        int cont = 0;
+                        for(Manutencao m : manus){
+                            if (m.getEquip().getCodigo() == e.getCodigo()) {
+                                cont ++;
+                            }
+                        }
+                        System.out.println("Equipamento: " + e.getCodigo() + " " + e.getNome() + " Total Munutenções: " + cont);
+                    }
                     
                     break;
                 case 0:
                     System.out.print("Saindo...");
                     rodando = false;
                     break;
+                default:
+                    System.out.println("DIGITO INCORRETO");
+                    break;
             }
         } catch(InputMismatchException e){
-            System.err.println("ERRO: " + e.getMessage());
+            System.err.println("ERRO: DIGITE APENAS NUMEROS INTEIROS");
+            sc.next();
         }
     }
 }
 
     public static void verificarCodigo(int tamanhoLista, int codigoDigitado) throws InputMismatchException{
-        if(codigoDigitado > tamanhoLista && codigoDigitado < tamanhoLista){
+        if(codigoDigitado > tamanhoLista || codigoDigitado < 0){
             throw new InputMismatchException("CÓDIGO NÃO EXISTE");
         }
     }
@@ -330,20 +388,20 @@ public class Principal {
     }
 
     public static void verificarEquipamento(int codigoEquipamento, int tamanhoEquipamento) throws equipamentoInexistenteException{
-        if(codigoEquipamento <= tamanhoEquipamento && codigoEquipamento <= 0){
+        if(codigoEquipamento > tamanhoEquipamento || codigoEquipamento <= 0){
             throw new equipamentoInexistenteException("EQUIPAMENTO INEXISTENTE");
         }
     }
 
     public static void verificarTecnico(int codigoTecnico, int tamanhoTecnico) throws tecnicoInexistenteException{
-        if(codigoTecnico <= tamanhoTecnico && codigoTecnico <= 0){
+        if(codigoTecnico > tamanhoTecnico || codigoTecnico <= 0){
             throw new tecnicoInexistenteException("TECNICO INEXISTENTE");
         }
     }
 
-    public static void verificarManutencao(ArrayList<Manutencao> listManutencao) throws manutencaoAbertaException{
+    public static void verificarManutencao(ArrayList<Manutencao> listManutencao, int codigoEquipamento) throws manutencaoAbertaException{
         for(Manutencao m : listManutencao){
-            if(m.getEquip() == m.getEquip() && m.getSituacao().equals("Aberta") || m.getSituacao().equals("Em Andamento")){
+            if(codigoEquipamento == m.getEquip().getCodigo() && (m.getSituacao().equals("Aberta")) || codigoEquipamento == m.getEquip().getCodigo() && (m.getSituacao().equals("Em Andamento"))){
                 throw new manutencaoAbertaException("O EQUIPAMENTO SÓ PODE RECEBER UMA NOVA MANUTENÇÃO SE A MANUTENÇÃO ANTERIOR FOR FINALIZADA");
             }
         }
@@ -351,7 +409,7 @@ public class Principal {
 
     public static void verificarStatus(int codigo,ArrayList<Manutencao> listManutencao) throws excluirException{
         for(Manutencao m: listManutencao){
-            if(m.getSituacao().equals("Aberto") && m.getEquip().getCodigo() == codigo || m.getSituacao().equals("Aberto") && m.getTec().getCodigo() == codigo){
+            if(m.getSituacao().equals("Aberta") && m.getEquip().getCodigo() == codigo || m.getSituacao().equals("Aberta") && m.getTec().getCodigo() == codigo){
                 throw new excluirException("NÃO PODE EXCLUIR O EQUIPAMENTO/TÉCNICO QUE ESTEJA COM A MANUTENÇÃO EM ABERTO");
             }
         }
